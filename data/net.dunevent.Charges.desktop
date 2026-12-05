@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Charges
+Comment=Balance opposing charges to fill the grid
+Exec=charges
+Icon=net.dunevent.Charges
+Terminal=false
+Type=Application
+Categories=Game;LogicGame;GTK;
+Keywords=puzzle;logic;binary;positron;electron;
+StartupNotify=true
+DBusActivatable=false
+X-Purism-FormFactor=Workstation;Mobile;

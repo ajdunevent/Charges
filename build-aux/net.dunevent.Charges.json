@@ -1,0 +1,54 @@
+{
+    "app-id": "net.dunevent.Charges",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "51",
+    "sdk": "org.gnome.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
+    "command": "charges",
+    "finish-args": [
+        "--share=ipc",
+        "--socket=wayland",
+        "--socket=fallback-x11",
+        "--device=dri"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin"
+    },
+    "modules": [
+        {
+            "name": "charges",
+            "buildsystem": "simple",
+            "build-options": {
+                "build-args": [
+                    "--share=network"
+                ],
+                "env": {
+                    "CARGO_HOME": "/run/build/charges/cargo"
+                }
+            },
+            "build-commands": [
+                "cargo build --release --locked",
+                "install -Dm755 target/release/charges /app/bin/charges",
+                "install -Dm644 data/net.dunevent.Charges.desktop /app/share/applications/net.dunevent.Charges.desktop",
+                "install -Dm644 data/net.dunevent.Charges.metainfo.xml /app/share/metainfo/net.dunevent.Charges.metainfo.xml",
+                "install -Dm644 data/icons/hicolor/scalable/apps/net.dunevent.Charges.svg /app/share/icons/hicolor/scalable/apps/net.dunevent.Charges.svg",
+                "install -Dm644 data/icons/hicolor/symbolic/apps/net.dunevent.Charges-symbolic.svg /app/share/icons/hicolor/symbolic/apps/net.dunevent.Charges-symbolic.svg"
+            ],
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": "..",
+                    "skip": [
+                        "target",
+                        ".flatpak",
+                        ".flatpak-builder",
+                        ".git",
+                        "dist"
+                    ]
+                }
+            ]
+        }
+    ]
+}
