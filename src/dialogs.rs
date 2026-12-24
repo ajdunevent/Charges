@@ -171,12 +171,12 @@ pub fn about(parent: &impl IsA<gtk::Widget>) {
     let about = adw::AboutDialog::builder()
         .application_name("Charges")
         .application_icon(crate::APP_ID)
-        .developer_name("Charges Contributors")
+        .developer_name("Charges contributors")
         .version(env!("CARGO_PKG_VERSION"))
         .website("https://dev.dunevent.net/aj/Charges")
         .issue_url("https://dev.dunevent.net/aj/Charges/issues")
         .license_type(gtk::License::Gpl30)
-        .copyright("© 2026 Charges Contributors")
+        .copyright("© 2026 Charges contributors")
         .build();
     about.add_link("Donate", "https://dunevent.net/donate");
     about.present(Some(parent));
